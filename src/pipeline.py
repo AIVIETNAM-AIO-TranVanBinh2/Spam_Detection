@@ -8,7 +8,7 @@ from .label_encoding import encode_labels
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 def prepare():
-    """Return features and labels for the training, validation, and test sets."""
+    """Return dataset splits and the training scaler's min and max."""
 
     #data loading
     train_data = load_sms_data(PROJECT_ROOT / "data" / "train" / "train.tsv")
@@ -35,10 +35,11 @@ def prepare():
         X_train_scaled, y_train_encoded,
         X_val_scaled, y_val_encoded,
         X_test_scaled, y_test_encoded,
+        min_values, max_values,
     )
 
 if __name__ == "__main__":
-    X_train, y_train, X_val, y_val, X_test, y_test = prepare()
+    X_train, y_train, X_val, y_val, X_test, y_test, _, _ = prepare()
 
     print("Training shape:", len(X_train), "x", len(X_train[0]))
     print("Validation shape:", len(X_val), "x", len(X_val[0]))
