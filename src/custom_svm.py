@@ -73,9 +73,9 @@ class SVM:
       self.best_iter_ = best_iter
       self.best_val_acc_ = best_acc
 
-  def predict(self, X):
-    X = np.asarray(X, dtype=np.float64)
-    pred = np.dot(X, self.w) - self.b # điểm = w · x − b 
+  # def predict(self, X):
+  #   X = np.asarray(X, dtype=np.float64)
+  #   pred = np.dot(X, self.w) - self.b # điểm = w · x − b 
     # ví dụ với 2 đặc trưng
     # nếu w = [w1, w2] và x = [x1, x2] thì pred = w1*x1 + w2*x2 - b
     # x = [0.8, 0.6]  đặc trưng của tin nhắn
@@ -83,4 +83,16 @@ class SVM:
     # b = 1.0 
     # điểm = (0.8 × 2.0) + (0.6 × 1.0) − 1.0 = 1.2
     # return  np.sign(pred)
-    return np.where(pred > 0, 1, 0) # map về lại 0 và 1 cho ham và spam
+    # return np.where(pred > 0, 1, 0) # map về lại 0 và 1 cho ham và spam
+
+  # Trả về cách tính dự đoán
+  def decision_function(self, X):
+    if self.w is None or self.b is None:
+      raise ValueError("Model chưa được huấn luyện hoặc chưa có trọng số w, b.")
+    X = np.asarray(X, dtype=np.float64)
+    return np.dot(X, self.w) - self.b
+
+  # Trả về kết quả nhãn 0,1 sau khi dự đoán
+  def predict(self, X):
+    scores = self.decision_function(X)
+    return np.where(scores > 0, 1, 0)
