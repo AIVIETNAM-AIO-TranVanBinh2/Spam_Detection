@@ -1,18 +1,5 @@
 import string
 
-def message_length(text):
-    """
-    Function to calculate the length of a message.
-    
-    Parameters:
-    text (str): The input message text.
-    
-    Returns:
-    int: The length of the message.
-    """
-    length = len(text)
-    return length
-
 def word_count(text):
     words = text.split() #return the number of words in the message
     return len(words)
@@ -67,7 +54,6 @@ def count_digits(text):
 
 def extract_features(text):
     results = [
-        message_length(text),
         word_count(text),
         has_money_sign(text),
         has_url(text),
