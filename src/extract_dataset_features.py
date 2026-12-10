@@ -4,7 +4,6 @@ from .feature_extraction import extract_features
 from .data_loader import load_sms_data
 
 FEATURE_NAMES = [
-    "Message Length",
     "Word Count",
     "Has Money Sign",
     "Has URL",
@@ -43,7 +42,7 @@ def validate_dataset(X, y):
             if not isinstance(value, int) or value < 0:
                 raise ValueError("Invalid feature value")
 
-        for i in (2, 3, 4):
+        for i in (1, 2, 3):
             if features[i] not in (0, 1):
                 raise ValueError("Invalid binary feature")
 
