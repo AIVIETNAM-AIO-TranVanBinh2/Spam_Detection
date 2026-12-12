@@ -3,5 +3,6 @@ wordcloud
 numpy
 joblib
 pandas
-scikit-learn==1.6.1
+scikit-learn==1.9.1
 ipykernel
+streamlit
