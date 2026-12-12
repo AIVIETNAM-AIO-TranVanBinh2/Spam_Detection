@@ -20,7 +20,7 @@ TRAIN_DATA_PATH = BASE_DIR / "data" / "train" / "train.tsv"
 
 MODEL_FILES = {
     "SVM (Scratch - src/custom_svm.py)": "svm_scratch.pkl",
-    # "SVM Weighted (Scratch)": "svm_weighted.pkl",
+    "SVM Weighted (Scratch)": "svm_weighted.pkl",
     "SVM (scikit-learn)": "svm_sklearn.pkl",
     "Logistic Regression (scikit-learn)": "LogisticRegression_sklearn.pkl",
     "Gaussian Naive Bayes (scikit-learn)": "GaussianNB_sklearn.pkl",

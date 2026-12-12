@@ -1,0 +1,13 @@
+Dataset,Model,Accuracy (%),Precision (%),Recall (%),F1,MCC,TN,FP,FN,TP
+Validation,svm_scratch,94.57,100.0,56.25,0.72,0.728,904,0,56,72
+Validation,svm_weighted,98.84,97.54,92.97,0.952,0.946,901,3,9,119
+Validation,svm_sklearn,97.97,98.2,85.16,0.912,0.904,902,2,19,109
+Validation,LogisticRegression_sklearn,96.71,100.0,73.44,0.847,0.841,904,0,34,94
+Validation,GaussianNB_sklearn,97.67,87.68,94.53,0.91,0.897,887,17,7,121
+Validation,voting_soft_sklearn,98.64,95.97,92.97,0.944,0.937,899,5,9,119
+Test,svm_scratch,94.19,98.13,54.4,0.7,0.707,1354,2,88,105
+Test,svm_weighted,98.0,93.09,90.67,0.919,0.907,1343,13,18,175
+Test,svm_sklearn,97.42,95.81,82.9,0.889,0.877,1349,7,33,160
+Test,LogisticRegression_sklearn,96.32,97.89,72.02,0.83,0.822,1353,3,54,139
+Test,GaussianNB_sklearn,96.38,81.0,92.75,0.865,0.847,1314,42,14,179
+Test,voting_soft_sklearn,97.81,91.62,90.67,0.911,0.899,1340,16,18,175
