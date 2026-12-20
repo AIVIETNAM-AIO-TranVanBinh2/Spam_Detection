@@ -257,6 +257,12 @@ def main():
                 b1, b2 = st.columns(2)
                 b_run = b1.button("📦 Phân loại file `.txt`", type="primary", use_container_width=True)
                 b_reset = b2.button("🔄 Reset kết quả file", use_container_width=True)
+
+                if b_reset:
+                    st.session_state["batch_df"] = None
+                    st.session_state["file_key"] += 1
+                    st.rerun()
+
                 if lines and b_run:
                     try:
                         preds = predict_batch(valid_models[batch_model], lines)
